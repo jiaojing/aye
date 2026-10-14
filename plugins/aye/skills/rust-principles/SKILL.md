@@ -65,7 +65,8 @@ description: 'Rust 的领域类型、所有权、错误恢复、异步资源与 
 
 ## Public API
 
-- trait/interface 从 consumer 的最小能力发现，不按实现数量设门槛。
+- 依赖型 trait 由模块实现者定义所需行为契约，模块使用者提供实现并注入；值依赖与行为依赖的取舍见 [通用原则](../principles/SKILL.md)，不按实现数量设门槛。
+- `From`、`PartialEq`、`Iterator` 等转换、值语义或语言协议 trait 不必套进 DI 解释；泛型与 `dyn` 按实际组装、运行时选择和性能需求决定。
 - public trait 新增必需方法、enum case、错误或所有权签名变化，检查外部 consumer/implementor。
 - MSRV、配置和持久化格式也是契约；重要变化提供约定和迁移，适用时使用 semver 等机械检查。
 - 使用项目版本支持的标准库和依赖 API。锁与执行器等选择按实际语义、性能和现有模式决定；错误处理默认组合见上文。
