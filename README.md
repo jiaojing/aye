@@ -156,6 +156,14 @@ You should see the workflow map. If you say something like *"I want to add a sea
 
 ## Changelog
 
+### 0.13.6
+
+**小而自洽的领域模型与项目规范协作**：
+
+- `principles` 补充语义、不变量、规则 owner 与编排职责的简短判据，详细线索和正反例按需读取。
+- `review` 区分真实职责改善与只拆函数、搬文件或增加包装，不预设目录模板或模型数量。
+- 明确通用 skill、项目 skill 与目录约束的互补关系；不复制规则、扩大授权或新增流程闸门。两份插件清单同步升至 `0.13.6`。
+
 ### 0.13.5
 
 **Rust Operation + Service + Layer/Pipeline 组合设计**：
