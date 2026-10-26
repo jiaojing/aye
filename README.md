@@ -27,7 +27,7 @@ Designed for **solo dev + AI pair programming**. Aye focuses on decisions and ev
 | On request | `cross-review` | 多 agent 审查的当前索引与历史轮次 |
 | On request | `pua` | 用户要求的领域证据、research 与方向校正 |
 | Reference | `principles` | 工程取舍、bounded context、数据/行为与资源所有权 |
-| Reference | `review` | 类型、构造、能力、领域边界与兼容审查 |
+| Reference | `review` | 类型、构造、领域边界、兼容性及测试与实现的双向审查 |
 | Reference | `rust-principles` | Rust 特化语义、异步资源与 API 兼容 |
 | Reference | `kotlin-principles` | Kotlin 类型、协程、值语义与 API 兼容 |
 | Navigation | `flow` | 按目标、风险与授权定位下一步 |
@@ -69,6 +69,7 @@ Skills 的 description 描述能力与适用情境；按请求语义选择，不
 - “给我选项拍板” → 在当前任务中给真实候选与推荐，使用宿主适合该问题的交互工具。
 - “调整计费和支付的职责边界” → 按需要使用 `scope` / `design` / `review`。
 - “让 CC 和你下一轮互审” → `cross-review`。
+- “检查测试是否膨胀，是否反过来扭曲实现” → `review`，按测试质量判据检查受影响的测试组合。
 - “测试绿了” → 报告结果；“检查并 commit + push” → `commit-gate`。
 - “今天到这，留个接力点” → `handoff`。
 
@@ -155,6 +156,14 @@ use aye flow
 You should see the workflow map. If you say something like *"I want to add a search feature"*, the LLM should invoke `feature` based on the description match.
 
 ## Changelog
+
+### 0.13.7
+
+**测试与实现双向审查**：
+
+- `review` 按需检查冗余、自证、过时测试及其对生产设计的不当约束，区分独立正确性、内部一致性与接线证据。
+- `acceptance` 明确预期结果的契约依据；测试失败不能自动要求实现迁就，删减也须保留必要保护。
+- 提供项目可采用的合批/模块阶段审查用法；不新增 skill、固定全库审计或测试数量目标。两份插件清单同步升至 `0.13.7`。
 
 ### 0.13.6
 
