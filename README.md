@@ -28,7 +28,7 @@ Designed for **solo dev + AI pair programming**. Aye focuses on decisions and ev
 | On request | `pua` | 用户要求的领域证据、research 与方向校正 |
 | Reference | `principles` | 工程取舍、bounded context、数据/行为与资源所有权 |
 | Reference | `review` | 类型、构造、领域边界、兼容性及测试与实现的双向审查 |
-| Reference | `rust-principles` | Rust 特化语义、异步资源与 API 兼容 |
+| Reference | `rust-principles` | Rust 类型、crate/模块、API、资源与 unsafe；细节按需读取 |
 | Reference | `kotlin-principles` | Kotlin 类型、协程、值语义与 API 兼容 |
 | Navigation | `flow` | 按目标、风险与授权定位下一步 |
 
@@ -156,6 +156,15 @@ use aye flow
 You should see the workflow map. If you say something like *"I want to add a search feature"*, the LLM should invoke `feature` based on the description match.
 
 ## Changelog
+
+### 0.14.0
+
+**Rust 工程默认取向与 skill 审查**：
+
+- 吸收 BeautifulRust 的工程清单与原文依据，保留 14 个入口，不并装另一套自动触发规则。
+- 明确优先小 crate、完整叶模块；代码组织、公共 API、标准 trait 与 lint/文档细节归按需[工程参考](plugins/aye/skills/rust-principles/references/engineering.md)。
+- 不机械禁止公开 bool、NonZero 或共享所有权；错误粒度由 consumer 决定，审查区分硬契约、项目约定和工程偏好。
+- 验证按风险复用，不默认运行全仓或移植整套 lint 配置；来源、采纳与检查记录见[本轮审查](docs/features/2026-10-rust-engineering/review.md)。两份插件清单同步升至 `0.14.0`，不自动发布或刷新客户端缓存。
 
 ### 0.13.7
 
