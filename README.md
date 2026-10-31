@@ -157,6 +157,15 @@ You should see the workflow map. If you say something like *"I want to add a sea
 
 ## Changelog
 
+### 0.14.1
+
+**框架调用契约与语言迁移兼容**：
+
+- `rust-principles` 按需路由到框架与语言迁移判据，细节归既有[工程参考](plugins/aye/skills/rust-principles/references/engineering.md)。
+- 框架集成先确认版本、参数注入、调度与状态可见性，保留合法惯例，并检查实际接线风险。
+- 迁移明确输入域、可观察行为和差异依据；复用旧测试与必要的新旧实现对照，不默认忽略边界输入。
+- 增量复核 BeautifulRust 1.5.0 并固定来源快照，保留 14 个 skill；两份插件清单同步升至 `0.14.1`。
+
 ### 0.14.0
 
 **Rust 工程默认取向与 skill 审查**：

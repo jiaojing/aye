@@ -1,7 +1,7 @@
 {
   "name": "aye",
   "description": "Lightweight AI-pair skills for domain boundaries, scope, design, acceptance, review and authorized Git operations.",
-  "version": "0.14.0",
+  "version": "0.14.1",
   "author": {
     "name": "jiaojing"
   },

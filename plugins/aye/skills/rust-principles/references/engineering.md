@@ -1,6 +1,6 @@
 # Rust 工程参考
 
-新增/调整 crate、模块、公共 API、标准 trait、lint 或文档时读取相关节。
+新增/调整 crate、模块、公共 API、标准 trait、lint 或文档，以及框架集成、语言迁移时读取相关节。
 本页拥有工程默认取向；领域、错误/资源的详细语义仍归 [reference.md](../reference.md)，不复制执行协议。
 
 默认取向应直接用于设计，例外说明具体约束与代价；不要把每条建议都弱化为“视情况”，
@@ -101,19 +101,47 @@ RAII 适合同步资源回收，但必须检查 guard 真正活多久：
 - 工具通过、公开 API 的实际 consumer、独立正确性与性能证据分别报告；
   历史结果、零测试、同源输出一致不替代本次风险的验证。
 
-## 6. 来源与采纳
+## 6. 框架调用契约
+
+框架参与参数注入、调度或状态访问时，先核对项目 manifest、lockfile 与对应版本文档，
+确认谁构造参数、谁调用函数、数据何时可见，再应用通用 API 与 lint 建议。
+
+- 保留框架要求或文档推荐的合法形式。例如 Bevy 的 Res/Query 系统参数按值传递、框架 prelude 和复杂查询签名，
+  不因通用借用或简化规则就修改签名、拆系统或增加包装。
+- 普通组件/配置的数据字段可以公开；有需要维护的不变量时保护写入入口。
+  不能因框架惯例就放松已有约束，也不为普通数据机械生成 getter 或会 panic 的构造器。
+- 检查框架接线产生的实际风险。例如 Bevy 查询的访问冲突、系统依赖顺序、Commands 的生效时点，
+  都需按项目版本和调度配置判断；编译通过或直接调用 helper 不足以证明系统运行正确。
+  有相关风险时，复用实际调度/启动入口的测试，时间相关行为用受控时间验证。
+
+## 7. 语言迁移与行为兼容
+
+迁移前从公开契约、调用方、旧实现与测试确定有效输入域和可观察行为，按行为设计 Rust API。
+重点核对结果顺序与并列处理、空值/缺值、文本编码与 Unicode、整数范围/溢出、错误语义和输出格式。
+
+- 旧测试是兼容性证据；复用有效用例，缺口补少量特征测试，必要时对代表性输入和边界输入做新旧实现对照。
+  有限样例全部通过不能单独证明行为等价；旧实现或旧断言也不天然定义正确需求。
+- 输入域内的差异按既有兼容性约定与授权处理；输入域未知时说明缺口，不能擅自把 Unicode、整数边界等归为“罕见输入”而改变行为。
+  发现旧 bug 或歧义时，依据契约和本次目标决定修正或保留，并说明可观察差异。
+- 保留所需行为，按 Rust 所有权与返回值重建实现；手动内存管理、out 参数等仅为源语言偶然结构时可移除，调用方缓冲区复用等真实契约仍需保留。
+  需要交接时在项目现有文档记录关键 API/测试对应、保留的 quirks 和有意差异，不强制逐条复制测试或新建 PORTING.md。
+
+## 8. 来源与采纳
 
 2026-10-28 查阅 Morgan Linton 的 [BeautifulRust](https://github.com/morganlinton/BeautifulRust/tree/58757ee890da9b3c8d5b785adc7a8d53cce27307)，
 固定 revision `58757ee890da9b3c8d5b785adc7a8d53cce27307`，manifest 版本 1.4.0，MIT。
+2026-10-31 增量复核 [1.5.0 快照](https://github.com/morganlinton/BeautifulRust/tree/a9cdcfa94d1330c0d41c7f67764c5f7786fbb71d)，
+固定 revision `a9cdcfa94d1330c0d41c7f67764c5f7786fbb71d`；本次补充框架调用契约与迁移兼容。
 本页按 aye 的职责重新编写，不安装或原样复制三份 skill，也不复制五份摘要成为第二套规范。
 
 | 查阅路径 | 采纳 | 转换/拒绝 |
 |---|---|---|
 | skills/rust-best-practices/SKILL.md §4、§9 | 完整抽象、小 crate、公共 API 与标准 trait 检查 | 保留工程默认与例外；不按目录自动拆包，不机械禁止公开 bool/NonZero/Arc |
 | 同文件 §6–8、§10–11 | guard、unsafe、文档与显式资源边界 | 详细取消/错误沿用原 reference；不按每条语法规定重构或全量验证 |
+| skills/rust-best-practices/references/bevy.md | 按框架版本与真实调用契约判断通用规则的适用性 | 抽取判据，以 Bevy 为例；不搬整份框架指南或全局放宽 lint |
 | skills/rust-review/SKILL.md | 位置、规则依据、影响与最小修正 | 合入 review，不预设发现数或报告章节，不把风格偏离冒充阻断 |
 | lints/lints.toml、lints/clippy.toml、scripts/check-lints.sh | 有理由的例外、配置与违规样例对应 | 按需选 lint，并验证合法反例；不整包覆盖、不建立新测试平台 |
-| skills/rust-port/SKILL.md | 迁移前理解可观察行为 | 当前不新增 port skill；旧测试是证据，不天然定义正确行为 |
+| skills/rust-port/SKILL.md | 输入域、可观察行为与新旧实现对照 | 不新增 port skill；差异服从兼容契约，不默认舍弃“罕见输入”，不强制 PORTING.md |
 
 具体 Rust 语义以一手依据核对：
 [Google 小 crate 与 Chromium 布局](https://google.github.io/styleguide/rustguide.html#small-crates)（2026-10-28 查阅）、
@@ -121,4 +149,7 @@ RAII 适合同步资源回收，但必须检查 guard 真正活多久：
 [Ord](https://doc.rust-lang.org/std/cmp/trait.Ord.html)、
 [Hash](https://doc.rust-lang.org/std/hash/trait.Hash.html)、
 [析构作用域](https://doc.rust-lang.org/reference/destructors.html#drop-scopes)、
-[lint expectation](https://doc.rust-lang.org/reference/attributes/diagnostics.html#the-expect-attribute)。
+[lint expectation](https://doc.rust-lang.org/reference/attributes/diagnostics.html#the-expect-attribute)、
+[Bevy 系统参数](https://docs.rs/bevy_ecs/latest/bevy_ecs/system/trait.SystemParam.html)、
+[Bevy 查询冲突 B0001](https://bevy.org/learn/errors/b0001/)、
+[ApplyDeferred](https://docs.rs/bevy_ecs/latest/bevy_ecs/schedule/struct.ApplyDeferred.html)（2026-10-31 查阅；使用时匹配项目版本）。
