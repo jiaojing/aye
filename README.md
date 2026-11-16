@@ -160,6 +160,14 @@ You should see the workflow map. If you say something like *"I want to add a sea
 
 ## Changelog
 
+### 0.15.1
+
+**Jiff 设计案例参考**：
+
+- 新增 [Jiff 设计案例](plugins/aye/skills/rust-principles/references/jiff-examples.md)，用六个真实实现说明已有原则：类型语义、比较契约、事实与策略、规则归属、组合校验及泛型传播。
+- 每例记录问题、实现、对应原则与适用边界，附固定版本源码链接；`rust-principles` 增加按需阅读入口。
+- skill 数量保持 15，两份插件清单同步至 `0.15.1`。
+
 ### 0.15.0
 
 **Rust 领域建模与实现**：

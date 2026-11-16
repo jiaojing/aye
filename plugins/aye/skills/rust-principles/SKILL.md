@@ -58,6 +58,7 @@ description: 'Rust 的类型、crate/模块组织、公共 API、所有权、错
 ## 按需深入
 
 - 新建/调整 crate、模块、公共 API、标准 trait 或 lint/文档约定，或涉及框架集成、其他语言迁移到 Rust 时，读取 [Rust 工程参考](references/engineering.md) 的相关节；包含小 crate、语义契约、框架调用约定、迁移兼容与 BeautifulRust 的采纳/拒绝。普通局部修改不默认遍历全部参考。
+- 需要真实实现帮助判断值语义、事实与策略、规则归属、组合校验或泛型传播时，按需读取 [Jiff 设计案例](references/jiff-examples.md) 的相关案例；案例关联已有原则，不要求每次编码额外阅读。
 
 遇到错误映射、多项失败与部分进度、取消/关闭、unsafe/FFI 或性能问题时，读取 [reference.md](reference.md) 对应部分。性能调整先说明目标、代表性负载、瓶颈证据与收益；unsafe 检查实际安全不变量和调用方责任，注释或测试通过不能单独证明 soundness。
 
