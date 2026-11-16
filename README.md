@@ -13,7 +13,7 @@ Designed for **solo dev + AI pair programming**. Aye focuses on decisions and ev
 
 ## Skills
 
-14 个 skill 按实际需求使用。目标与授权明确时直接实施；歧义、重要设计取舍或验证缺口出现时，再补对应能力。
+15 个 skill 按实际需求使用。目标与授权明确时继续实施；Rust 业务规则变化时先复用或调整模型，歧义、重要设计取舍或验证缺口出现时再补对应能力。
 
 | 类型 | Skill | 职责 |
 |---|---|---|
@@ -21,6 +21,7 @@ Designed for **solo dev + AI pair programming**. Aye focuses on decisions and ev
 | Clarification | `scope` | 一次交付的修改范围、领域归属与真实未知项 |
 | Clarification | `acceptance` | 可执行验收；复用有效测试并补验证缺口 |
 | Design | `design` | 领域边界、重要契约、持久化或并发的实质取舍 |
+| Modeling | `rust-ddd` | 从业务场景推导 Rust 领域模型，落实到实现与重构 |
 | Git | `commit-gate` | 准备可 review 的结果并执行已授权的 commit/push |
 | Exploration | `spark` | 未承诺想法的保存、探索与承接；按需记录 proposal |
 | On request | `handoff` | 暂停/接力时保存事实、已有决策与恢复位置 |
@@ -51,6 +52,7 @@ Designed for **solo dev + AI pair programming**. Aye focuses on decisions and ev
 
 - 验收目标在实现前明确；已有测试、计划和文档足够时直接复用。
 - 新建或调整业务边界时，说明规则 owner、局部业务语言、公开契约、依赖方向与必要的语义转换。
+- Rust 新增或修改业务规则、状态流转时使用 `rust-ddd`，先确定现有模型如何承接并跟踪到代码；不以拆短函数或增加结果 struct 代替领域设计。
 - 数据与行为可以分开，领域函数与接口解释器都可使用；共享模型需要共同语义与演进约定。
 - 兼容性、迁移、并发一致性、任务取消和 shutdown 按实际风险检查。
 - 用户明确要求先探索、规划或 review 时停在该阶段；已授权实施的任务不因切换 skill 重复确认。
@@ -68,6 +70,7 @@ Skills 的 description 描述能力与适用情境；按请求语义选择，不
 - “记一下，以后再做” → `spark` 保存；“这个想法值不值得做” → `spark` 探索，可以直接对话。
 - “给我选项拍板” → 在当前任务中给真实候选与推荐，使用宿主适合该问题的交互工具。
 - “调整计费和支付的职责边界” → 按需要使用 `scope` / `design` / `review`。
+- “给 Rust 预约流程增加读者限制”或“整理这段规则散落的 Rust 流程” → `rust-ddd`，复用或调整模型并完成已授权实现。
 - “让 CC 和你下一轮互审” → `cross-review`。
 - “检查测试是否膨胀，是否反过来扭曲实现” → `review`，按测试质量判据检查受影响的测试组合。
 - “测试绿了” → 报告结果；“检查并 commit + push” → `commit-gate`。
@@ -156,6 +159,15 @@ use aye flow
 You should see the workflow map. If you say something like *"I want to add a search feature"*, the LLM should invoke `feature` based on the description match.
 
 ## Changelog
+
+### 0.15.0
+
+**Rust 领域建模与实现**：
+
+- 新增 [rust-ddd](plugins/aye/skills/rust-ddd/SKILL.md)，从业务场景确定概念、不变量、规则归属和公开操作，并通过真实调用链落实到代码。
+- `rust-principles`、`design` 和 `flow` 接入建模入口；复用已有模型，不增加固定文档、目录模板或确认流程。
+- 增加[建模案例](plugins/aye/skills/rust-ddd/references/modeling-examples.md)，区分独立状态类型与共同 enum、值转换与业务变化，并覆盖预约提交、时间窗口和多阶段处理。
+- 细化转换语义与决策版本保护，审查复用同一案例；skill 总数升至 15，两份插件清单同步至 `0.15.0`。
 
 ### 0.14.1
 

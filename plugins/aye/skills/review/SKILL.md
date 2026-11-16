@@ -47,6 +47,8 @@ Rust 的 crate/模块、公共 API、标准 trait 或 lint 政策命中时，按
 - 编排是否反复解释下层字段、拼装原始数组或重写领域规则？大量结果类型不自动说明阶段输入与规则已建模；命中时用[小领域模型判据](../principles/references/domain-modeling.md)核对 owner 与真实 consumer。
 - 重构是否让相关规则和不变量有清楚归属，还是只拆短函数、搬文件或增加包装？依据实际收益判断，不预设目录模板、模型数量或统一 trait。
 
+Rust 领域模型的具体推导与 consumer 示例见 [rust-ddd 建模案例](../rust-ddd/references/modeling-examples.md)；审查发现规则归属缺口时按需使用，不因只做 review 而自动实施重构。
+
 有并发或资源风险时额外检查状态 owner、取消、等待、timeout 和失败传播。相关机制缺失且会导致实际错误时，才列为阻断。
 
 ## 重构与兼容

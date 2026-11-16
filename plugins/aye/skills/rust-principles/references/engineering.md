@@ -43,6 +43,8 @@ API 表达消费者要做的事，不暴露内部调用旅程。默认保持小 
   Arc/Box 等表示确有所有权或异构行为契约时可以公开，不为藏类型而创建无语义 wrapper。
 - 复用 std 的转换与集合协议；成本/所有权含义保持 as_/to_/into_ 一致。
   项目刻意发布第三方类型时说明身份、版本和依赖，不误称 re-export 已实现隔离。
+- `From` 的通常预期是无失败、语义无损、保留值含义且方式明确；可能失败的值转换使用 `TryFrom`。
+  业务状态变化、外部动作或存在多种解释时使用明确命名的操作；不为调用另一类型的方法制造缺少语义的转换，同一实体身份也不足以证明状态变化属于 `From`。
 - Debug 默认应有诊断价值并隐藏 secret；Default 必须是有效状态；
   Clone/Copy/Ord 等按真实值语义提供，不因字段支持就机械全部 derive。
 - API 演进检查下游 implementor、匹配分支、构造方式及 feature/版本约定；
@@ -50,6 +52,8 @@ API 表达消费者要做的事，不暴露内部调用旅程。默认保持小 
 
 错误分支、opaque error、诊断 context、panic 与恢复的选择归 [错误与恢复责任](../reference.md#错误与恢复责任)。
 公开 API 名字和形状整齐，不代表其契约正确。
+
+转换语义依据：[From](https://doc.rust-lang.org/std/convert/trait.From.html#when-to-implement-from)、[TryFrom](https://doc.rust-lang.org/std/convert/trait.TryFrom.html)。
 
 ## 3. 标准 trait 是语义契约
 

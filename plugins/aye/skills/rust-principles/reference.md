@@ -9,6 +9,7 @@
 - 依赖型 trait 表达模块实现所需的行为契约，由模块使用者提供实现并注入。闭合领域情况可用 enum，这是数据建模，与行为依赖可以组合；泛型与 dyn 按运行时选择、代码体积和实际性能决定。
 - Entity/Value Object 是业务语义，owned/borrowed/Arc 是传递与所有权选择，两者没有固定一一映射。Arc 不自动保证内部不可变或线程安全。
 - 不可变快照和纯转换不替代持久化的并发控制。跨上下文写入需要项目明确事务、版本冲突、协调及恢复责任。
+- 决策依赖可并发变化的状态时，提交保护决策所依据的版本或等价前提；冲突后重新加载并重新决策，不能换用新版本提交旧决策。状态更新与必要事件的持久化明确原子边界，同步调用或内存队列不自动提供事务与可靠投递。
 
 示例：[sales.rs](examples/module-boundary/sales.rs) 拥有订单规则及纯转换，[payments/request.rs](examples/module-boundary/payments/request.rs) 拥有支付请求约束；adapter 连接双方的公开契约，PaymentGateway 承载外部能力。
 

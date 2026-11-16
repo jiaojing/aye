@@ -1,6 +1,6 @@
 {
   "name": "aye",
-  "version": "0.14.1",
+  "version": "0.15.0",
   "description": "Lightweight AI-pair skills for domain boundaries, scope, design, acceptance, review and authorized Git operations.",
   "author": {
     "name": "jiaojing",
@@ -36,6 +36,7 @@
       "Use aye flow to show the workflow map.",
       "Use aye spark to explore whether this idea is worth doing.",
       "Use aye feature to clarify this new feature.",
+      "Use aye rust-ddd to model and implement Rust business rules.",
       "Use aye scope to clarify the goal and impact of this task.",
       "Use aye cross-review to run a multi-agent review round."
     ],
