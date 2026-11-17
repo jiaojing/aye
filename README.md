@@ -2,7 +2,7 @@
 
 > *aye aye, captain. ⚓*
 
-Lightweight AI-pair workflow skills for Claude Code and Codex.
+Lightweight AI-pair engineering skills for Claude Code and Codex.
 
 Designed for **solo dev + AI pair programming**. Aye focuses on decisions and evidence that make a delivery reviewable:
 
@@ -13,51 +13,38 @@ Designed for **solo dev + AI pair programming**. Aye focuses on decisions and ev
 
 ## Skills
 
-15 个 skill 按实际需求使用。目标与授权明确时继续实施；Rust 业务规则变化时先复用或调整模型，歧义、重要设计取舍或验证缺口出现时再补对应能力。
+10 个 skill，保留工程判据、领域参考和项目记录协议。目标与方案明确时直接实施，需要规划、建模、审查或交接时使用相应能力。
 
 | 类型 | Skill | 职责 |
 |---|---|---|
-| Clarification | `feature` | 已决定要做的模糊需求 → 目标、范围、验收与任务 |
-| Clarification | `scope` | 一次交付的修改范围、领域归属与真实未知项 |
-| Clarification | `acceptance` | 可执行验收；复用有效测试并补验证缺口 |
-| Design | `design` | 领域边界、重要契约、持久化或并发的实质取舍 |
+| Planning | `feature` | 按缺口补充目标、范围、验收、技术决策与交付任务 |
 | Modeling | `rust-ddd` | 从业务场景推导 Rust 领域模型，落实到实现与重构 |
 | Git | `commit-gate` | 准备可 review 的结果并执行已授权的 commit/push |
 | Exploration | `spark` | 未承诺想法的保存、探索与承接；按需记录 proposal |
 | On request | `handoff` | 暂停/接力时保存事实、已有决策与恢复位置 |
-| On request | `cross-review` | 多 agent 审查的当前索引与历史轮次 |
-| On request | `pua` | 用户要求的领域证据、research 与方向校正 |
+| On request | `pua` | 领域证据、research 与方向校正的个人快捷口令 |
 | Reference | `principles` | 工程取舍、bounded context、数据/行为与资源所有权 |
 | Reference | `review` | 类型、构造、领域边界、兼容性及测试与实现的双向审查 |
 | Reference | `rust-principles` | Rust 类型、crate/模块、API、资源与 unsafe；细节按需读取 |
 | Reference | `kotlin-principles` | Kotlin 类型、协程、值语义与 API 兼容 |
-| Navigation | `flow` | 按目标、风险与授权定位下一步 |
 
 ## Workflow
 
-`flow` 是流程关系的统一入口，具体格式与判据由各 skill 维护：
+按当前请求选择能力，流程说明集中在这里：
 
 ```text
 想法 → spark（按请求保存或探索）
-决定做但目标模糊 → feature（澄清）
-目标与授权明确 → 按需补 scope / acceptance / design
-               → implementation ↔ review（按风险）
+需要澄清或重要技术决策 → feature（只补缺口）
+目标与方案明确 → implementation ↔ review（按风险）
                → 验收结果与交付说明
 
 请求 commit / push → commit-gate
 请求暂停 / 接力    → handoff
 ```
 
-这是一套按需使用的能力，不是固定闸门链。多文件、跨 crate、新增辅助文件或存在普通实现选项，本身不触发额外确认。真实目标歧义、范围扩张、重要未决取舍和权限不足才需要对齐。
+范围、验收和设计由 `feature` 按需要处理，不分设流程入口。协作与授权集中在 [principles](plugins/aye/skills/principles/SKILL.md#协作约定)，Git 操作细节见 [commit-gate](plugins/aye/skills/commit-gate/SKILL.md)。
 
-- 验收目标在实现前明确；已有测试、计划和文档足够时直接复用。
-- 新建或调整业务边界时，说明规则 owner、局部业务语言、公开契约、依赖方向与必要的语义转换。
-- Rust 新增或修改业务规则、状态流转时使用 `rust-ddd`，先确定现有模型如何承接并跟踪到代码；不以拆短函数或增加结果 struct 代替领域设计。
-- 数据与行为可以分开，领域函数与接口解释器都可使用；共享模型需要共同语义与演进约定。
-- 兼容性、迁移、并发一致性、任务取消和 shutdown 按实际风险检查。
-- 用户明确要求先探索、规划或 review 时停在该阶段；已授权实施的任务不因切换 skill 重复确认。
-- 项目已有 issue、ADR 或文档布局优先；默认路径继续保留，不为小任务制造全套文档。
-- Git 操作按授权执行，验收通过不自动授权 commit/push。同一任务的明确授权可复用，合并指令可以一次覆盖两项操作。
+Rust 业务规则与状态变化使用 `rust-ddd`，复用或调整现有模型并落实到代码。恢复任务时读取相关任务、最新 handoff 与当前工作区；历史记录作为接力事实核对，不替代当前请求。
 
 ## Usage
 
@@ -68,33 +55,19 @@ Skills 的 description 描述能力与适用情境；按请求语义选择，不
 - “修复这个明确的错误” → 直接定位、实施与验证；缺少关键事实时再对齐。
 - “想加搜索功能，先明确目标” → `feature`。
 - “记一下，以后再做” → `spark` 保存；“这个想法值不值得做” → `spark` 探索，可以直接对话。
-- “给我选项拍板” → 在当前任务中给真实候选与推荐，使用宿主适合该问题的交互工具。
-- “调整计费和支付的职责边界” → 按需要使用 `scope` / `design` / `review`。
+- “先比较计费和支付的职责划分方案” → `feature`，记录重要取舍。
 - “给 Rust 预约流程增加读者限制”或“整理这段规则散落的 Rust 流程” → `rust-ddd`，复用或调整模型并完成已授权实现。
-- “让 CC 和你下一轮互审” → `cross-review`。
 - “检查测试是否膨胀，是否反过来扭曲实现” → `review`，按测试质量判据检查受影响的测试组合。
 - “测试绿了” → 报告结果；“检查并 commit + push” → `commit-gate`。
 - “今天到这，留个接力点” → `handoff`。
 
 ### Explicit invocation
 
-Claude Code 使用 `/aye:<skill>`；Codex 可说 `use aye <skill>` 或“用 aye 的 <skill>”。例如 `use aye flow`、`use aye review`、`use aye cross-review`。
+Claude Code 使用 `/aye:<skill>`；Codex 可说 `use aye <skill>` 或“用 aye 的 <skill>”。例如 `use aye feature`、`use aye review`、`use aye handoff`。
+
+从 0.16 起，移除 `flow`、`scope`、`acceptance`、`design` 和 `cross-review` 五个独立入口。范围、验收与技术方案统一使用 `feature`；流程导航见本 README。项目已有的 feature、design/ADR、审查记录和 handoff 继续使用，审查轮次不再规定统一文件协议。
 
 从 0.13 起，`/aye:inbox` 并入 `/aye:spark`（Codex 使用 `use aye spark`），保存和探索按请求分别处理；独立的 `/aye:pick` 命令移除，直接在当前任务中要求出选项或拍板。已有 `docs/inbox.md` 和提案文档继续复用。
-
-明确任务无需先调用 flow。需要恢复工作时，按相关任务、最新 handoff 与当前代码核对接力事实。
-
-### A delivery
-
-“实现已有 feature 的查询解析任务”：
-
-1. 读取目标、相关实现、契约与验证，复用已有范围和决策。
-2. 目标明确时直接实施；发现关键歧义或重要设计变化时补相应对齐。
-3. 按风险检查领域归属、兼容性和行为，完成验收并报告结果。
-4. 用户请求 commit/push 时，准备可 review 的摘要并执行已授权操作。
-5. 更新已有任务与决策记录；用户请求接力时再写 handoff。
-
-跨 session 的重要事实落到现有项目文档，避免依赖聊天记忆。
 
 ## Install
 
@@ -147,18 +120,35 @@ codex plugin add aye@dongbai
 After Claude Code install, `/plugin` should list `aye` as enabled. Then try:
 
 ```
-/aye:flow
+/aye:feature 先规划搜索功能的目标、范围和验收
 ```
 
 After Codex install, try:
 
 ```text
-use aye flow
+use aye feature，先规划搜索功能的目标、范围和验收
 ```
 
-You should see the workflow map. If you say something like *"I want to add a search feature"*, the LLM should invoke `feature` based on the description match.
+The agent should produce a plan for the requested stage. Also check that a concrete bug fix can proceed directly, while a request to compare important technical approaches can use `feature` without repeating settled requirements.
 
 ## Changelog
+
+### 0.16.1
+
+**精简保留 skill 的正文**：
+
+- 合并 `principles` 内部重复判据，`review` 聚焦审查方法、证据与报告，`rust-ddd` 聚焦场景、模型和真实调用链的实现验证。
+- `rust-principles` 保留语言默认取向与关键风险，专项说明和示例统一由现有参考文件承接。
+- `feature` 模板移至规划参考；精简 `spark`、`pua` 和 `commit-gate` 的重复提醒，保留路径、承接协议与授权。入口保持 10 个，案例、运行示例和行为测试保留，两份清单同步至 `0.16.1`。
+
+### 0.16.0 (breaking)
+
+**收敛规划入口，删除重复流程**：
+
+- 删除 `cross-review` 与轮次文件协议；历史审查记录保留。
+- 删除 `flow`，流程说明归 README；`scope`、`acceptance`、`design` 并入 `feature`，验收与设计细节按需读取参考文件。
+- 协作与授权约定归 `principles`；精简 `commit-gate`，保留提交范围、验证、操作授权和实际状态报告。
+- 保留独立的 `spark`、`handoff`、工程与语言判据，以及个人方向校正口令 `pua`。skill 数量由 15 降为 10，两份插件清单同步至 `0.16.0`。
 
 ### 0.15.1
 

@@ -1,7 +1,7 @@
 {
   "name": "aye",
-  "version": "0.15.1",
-  "description": "Lightweight AI-pair skills for domain boundaries, scope, design, acceptance, review and authorized Git operations.",
+  "version": "0.16.1",
+  "description": "Focused AI-pair skills for planning, domain modeling, engineering review, handoffs and authorized Git operations.",
   "author": {
     "name": "jiaojing",
     "url": "https://github.com/jiaojing"
@@ -14,16 +14,15 @@
     "workflow",
     "skills",
     "spark",
-    "scope",
-    "acceptance",
-    "review",
-    "cross-review"
+    "planning",
+    "domain-modeling",
+    "review"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Aye",
-    "shortDescription": "Domain boundaries, design, acceptance and review for AI pair programming",
-    "longDescription": "Aye provides focused skills for solo developer and AI pair programming: explore ideas, clarify goals, define domain boundaries and contracts, design meaningful tradeoffs, verify observable results, review changes, track cross-agent review rounds, and perform authorized Git operations. Reuse existing decisions and authorization, and choose workflows by actual risk.",
+    "shortDescription": "Planning, domain modeling and engineering review for AI pair programming",
+    "longDescription": "Aye provides focused skills for solo developer and AI pair programming: explore ideas, plan goals, scope, acceptance and technical decisions in one place, model business rules, review engineering risks, record handoffs, and perform authorized Git operations. Reuse existing decisions and project conventions, and load detailed references when needed.",
     "developerName": "jiaojing",
     "category": "Engineering",
     "capabilities": [
@@ -33,12 +32,12 @@
     ],
     "websiteURL": "https://github.com/jiaojing/aye",
     "defaultPrompt": [
-      "Use aye flow to show the workflow map.",
       "Use aye spark to explore whether this idea is worth doing.",
-      "Use aye feature to clarify this new feature.",
+      "Use aye feature to plan the goal, scope and acceptance of this feature.",
+      "Use aye feature to compare the important technical approaches for this task.",
       "Use aye rust-ddd to model and implement Rust business rules.",
-      "Use aye scope to clarify the goal and impact of this task.",
-      "Use aye cross-review to run a multi-agent review round."
+      "Use aye review to examine this change and its tests.",
+      "Use aye handoff to record the current state and agreed next step."
     ],
     "brandColor": "#2563EB",
     "screenshots": []

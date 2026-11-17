@@ -75,7 +75,7 @@ assert_eq!(120.minutes().compare(2.hours())?, Ordering::Equal);
 
 **实现**：`TimeZone` 是封装不同表示的具体类型，`ZonedDateTime` 持有它。调用者使用统一的值与操作，内部表示的选择不会传播到其类型签名。
 
-**对应原则**：[公共 API 控制暴露范围与所有权](engineering.md#2-公共-api-与构造)、[按真实能力需求选择抽象](../../rust-ddd/SKILL.md#落实为-rust-模型)。
+**对应原则**：[公共 API 控制暴露范围与所有权](engineering.md#2-公共-api-与构造)、[按真实能力需求选择抽象](../../principles/SKILL.md#值依赖与行为依赖)。
 
 **适用边界**：Jiff 为简化使用付出了限制外部时区行为扩展、以及 `TimeZone` / `ZonedDateTime` 无法直接 `Copy` 等代价。当前 consumer 确需外部行为实现、借用或静态分发时，仍应考虑相应 trait 与泛型设计。
 

@@ -4,13 +4,13 @@
     "name": "jiaojing"
   },
   "metadata": {
-    "description": "Lightweight AI-pair workflow skills."
+    "description": "Lightweight AI-pair engineering skills."
   },
   "plugins": [
     {
       "name": "aye",
       "source": "./plugins/aye",
-      "description": "Scope alignment, acceptance criteria, pull-based iteration for AI-pair programming."
+      "description": "Planning, domain modeling and engineering review for AI-pair programming."
     }
   ]
 }
