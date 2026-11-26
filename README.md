@@ -13,7 +13,7 @@ Designed for **solo dev + AI pair programming**. Aye focuses on decisions and ev
 
 ## Skills
 
-10 个 skill，保留工程判据、领域参考和项目记录协议。目标与方案明确时直接实施，需要规划、建模、审查或交接时使用相应能力。
+11 个 skill，保留工程判据、领域参考和项目记录协议。目标与方案明确时直接实施，需要规划、建模、审查或交接时使用相应能力。
 
 | 类型 | Skill | 职责 |
 |---|---|---|
@@ -25,6 +25,7 @@ Designed for **solo dev + AI pair programming**. Aye focuses on decisions and ev
 | On request | `pua` | 领域证据、research 与方向校正的个人快捷口令 |
 | Reference | `principles` | 工程取舍、bounded context、数据/行为与资源所有权 |
 | Reference | `review` | 类型、构造、领域边界、兼容性及测试与实现的双向审查 |
+| Review | `axiomatic-review` | 提取 FRs、映射 DPs，以本地公理设计方法检查功能耦合与阶段收尾 |
 | Reference | `rust-principles` | Rust 类型、crate/模块、API、资源与 unsafe；细节按需读取 |
 | Reference | `kotlin-principles` | Kotlin 类型、协程、值语义与 API 兼容 |
 
@@ -58,6 +59,7 @@ Skills 的 description 描述能力与适用情境；按请求语义选择，不
 - “先比较计费和支付的职责划分方案” → `feature`，记录重要取舍。
 - “给 Rust 预约流程增加读者限制”或“整理这段规则散落的 Rust 流程” → `rust-ddd`，复用或调整模型并完成已授权实现。
 - “检查测试是否膨胀，是否反过来扭曲实现” → `review`，按测试质量判据检查受影响的测试组合。
+- “提取功能需求，用公理设计检查当前架构能否形成下三角矩阵” → `axiomatic-review`，按证据区分当前矩阵、目标与未知项。
 - “测试绿了” → 报告结果；“检查并 commit + push” → `commit-gate`。
 - “今天到这，留个接力点” → `handoff`。
 
@@ -132,6 +134,14 @@ use aye feature，先规划搜索功能的目标、范围和验收
 The agent should produce a plan for the requested stage. Also check that a concrete bug fix can proceed directly, while a request to compare important technical approaches can use `feature` without repeating settled requirements.
 
 ## Changelog
+
+### 0.17.0
+
+**新增公理设计审查**
+
+- 新增 `axiomatic-review`，提取功能需求与约束，映射设计参数，检查有证据的矩阵关系、耦合块与阶段完成条件。
+- 本地方法正文保存定义、交替分解、两条公理、矩阵判据、信息量、示例和 MIT 来源，日常使用直接读取。
+- Skill 入口增至 11 个，两份插件清单同步至 `0.17.0`。
 
 ### 0.16.1
 
