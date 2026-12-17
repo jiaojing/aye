@@ -23,7 +23,7 @@ Designed for **solo dev + AI pair programming**. Aye focuses on decisions and ev
 | Exploration | `spark` | 未承诺想法的保存、探索与承接；按需记录 proposal |
 | On request | `handoff` | 暂停/接力时保存事实、已有决策与恢复位置 |
 | On request | `pua` | 领域证据、research 与方向校正的个人快捷口令 |
-| Reference | `principles` | 工程取舍、bounded context、数据/行为与资源所有权 |
+| Reference | `principles` | 工程取舍、模块能力与依赖契约、bounded context、数据/行为与资源所有权 |
 | Reference | `review` | 类型、构造、领域边界、兼容性及测试与实现的双向审查 |
 | Review | `axiomatic-review` | 提取 FRs、映射 DPs，以本地公理设计方法检查功能耦合与阶段收尾 |
 | Reference | `rust-principles` | Rust 类型、crate/模块、API、资源与 unsafe；细节按需读取 |
@@ -134,6 +134,10 @@ use aye feature，先规划搜索功能的目标、范围和验收
 The agent should produce a plan for the requested stage. Also check that a concrete bug fix can proceed directly, while a request to compare important technical approaches can use `feature` without repeating settled requirements.
 
 ## Changelog
+
+### 0.17.1
+
+- `principles` 增加模块能力边界判据，明确模块对外提供的能力（Provides）和所需的外部依赖（Requires），由需要能力的模块定义最小契约。
 
 ### 0.17.0
 
