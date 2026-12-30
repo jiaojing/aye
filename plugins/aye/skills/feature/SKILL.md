@@ -19,4 +19,4 @@ description: '澄清已决定交付的目标、范围与验收，记录重要技
 
 优先更新已有 feature、issue、design/ADR；新 feature 默认 `docs/features/<YYYY-MM>-<kebab-slug>/feature.md`。需要模板或重要设计判据时读取[规划与设计记录](references/planning.md)，普通局部修改不预建整套文档。
 
-任务状态沿用 `[ ]`、`[>]`、`[x]`，有提交时可记 `done @ <sha>`；重要事实、决策与状态随交付更新。
+任务状态沿用 `[ ]`、`[>]`、`[x]`，有提交时可记 `done @ <sha>`。长任务只在方向、风险或结果有实质变化时更新已有记录，写明决定、依据、验证结果和未决项。

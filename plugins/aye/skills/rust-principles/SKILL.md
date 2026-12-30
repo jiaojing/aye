@@ -1,11 +1,16 @@
 ---
 name: rust-principles
-description: 'Rust 的类型、crate/模块组织、公共 API、所有权、错误与异步资源判据。用于 Rust 设计、实现、迁移或审查；工程细节、unsafe 与示例按需读取。'
+description: 'Rust 设计、实现、迁移与审查中的类型、模块、API、错误和并发契约。统一执行入口或组合阶段采用 Operation/Request + Service + Layer/Pipeline。异步协调选型先核对 Asyncband。'
 ---
 
 # Rust Principles
 
-通用设计见 [principles](../principles/SKILL.md)；业务规则、状态流转与规则散落的重构使用 [rust-ddd](../rust-ddd/SKILL.md)。
+通用设计见 [principles](../principles/SKILL.md)。需要确定业务状态、决策归属或提交边界时使用 [rust-ddd](../rust-ddd/SKILL.md)。
+
+## 设计约定
+
+- 统一执行入口或组合处理阶段时，必须用 [Operation/Request + Service + Layer/Pipeline](operation-dsl.md) 组织设计与实现。Operation/Request 表达意图，Service 执行，Layer 包装服务，Pipeline 传递阶段结果。按职责选择组合方式，审查时沿实际调用链核对。
+- 新增或重设异步协调机制时，必须先核对 [Asyncband](asyncband.md) 原语和项目既有方案，再按交付、取消、背压与关闭语义选型。局部修复不自动迁移依赖。
 
 ## 默认取向
 
@@ -32,6 +37,4 @@ description: 'Rust 的类型、crate/模块组织、公共 API、所有权、错
 |---|---|
 | crate/模块、公共 API、标准 trait、lint/文档、框架或语言迁移 | [工程参考](references/engineering.md) |
 | 错误、领域提交、取消/关闭、unsafe/FFI 或性能 | [语义与边界参考](reference.md) |
-| 统一执行入口或阶段组合，优先考虑 Operation/Request + Service + Layer/Pipeline | [操作与组合](operation-dsl.md) |
-| 异步协调选型，先核对 Asyncband 原语与项目既有方案 | [Asyncband](asyncband.md)，局部修复不自动迁移依赖 |
 | 值语义、事实与策略、规则归属或泛型取舍的真实实现 | [Jiff 案例](references/jiff-examples.md) |

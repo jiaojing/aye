@@ -5,7 +5,7 @@ description: '从业务场景建立或调整 Rust 领域模型并落实到实现
 
 # Rust DDD
 
-业务规则或状态变化时，先确认现有模型如何承接，再写处理流程；需求明确或改动小仍需判断规则归属。建模随实现推进，协作与授权沿用 [principles](../principles/SKILL.md#协作约定)。
+先确认现有模型如何承接业务变化。建模随实现推进，协作与授权沿用 [principles](../principles/SKILL.md#协作约定)。
 
 ## 从场景建立模型
 
@@ -20,7 +20,8 @@ description: '从业务场景建立或调整 Rust 领域模型并落实到实现
 
 ## 落实为 Rust 模型
 
-- 复用 [Rust 类型与工程判据](../rust-principles/SKILL.md)，相关值、规则、操作和错误按职责集中；固定策略可用函数或值表达。
+统一入口与阶段组合必须遵循 [Rust 设计约定](../rust-principles/SKILL.md#设计约定)。先确定业务阶段、前置条件、状态归属和失败后果。
+
 - 区分值表示转换、只读视图与业务状态变化；需要业务参数、改变业务事实或承担外部动作时使用明确操作，标准转换契约见 [工程参考](../rust-principles/references/engineering.md#2-公共-api-与构造)。
 - 构造、恢复、反序列化与写入均维护不变量；状态推进覆盖本次操作后的累计约束，避免反复使用旧快照决策。
 - 涉及并发写入时在权威状态上复核，并保护决策依据的版本或等价前提；事务与必要事件提交沿用 [提交契约](../rust-principles/reference.md#领域值状态与能力)。
@@ -29,6 +30,6 @@ description: '从业务场景建立或调整 Rust 领域模型并落实到实现
 
 完成真实业务路径，核对规则实际落点、consumer 调用和可处理的错误语义；新发现的约束回到所属模型。验证成功、拒绝与相关边界场景，有并发、持久化或接线风险时补对应证据。
 
-以职责、不变量与行为判断完成。简单登记和查询无需预制聚合、事件或层次目录；新增 struct、拆函数或统一到 Service 本身不能证明模型改善。
+简单登记与查询优先复用现有模型，无需预制聚合、事件或层次目录。
 
-独立类型与 enum、策略、转换和状态提交的具体取舍见[建模案例](references/modeling-examples.md)。需要阶段组合时参考 [Operation + Service + Layer/Pipeline](../rust-principles/operation-dsl.md)，先确定阶段语义、顺序与状态 owner；需要记录重要方案时使用 `feature`。
+类型、策略、转换与提交的取舍见[建模案例](references/modeling-examples.md)。需要记录重要方案时使用 `feature`。
